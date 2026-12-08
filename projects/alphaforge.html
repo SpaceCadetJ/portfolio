@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AlphaForge (SignalProphet) — Quantitative Research Terminal · Jay Krisell</title>
+    <meta name="description" content="AlphaForge is a paper-trading quantitative research terminal — live market data, calibrated forecasts, purged-cross-validation backtests, and options analysis, with hard paper-only safeguards.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../css/font-awesome/css/all.min.css?ver=1.2.2" rel="stylesheet">
+    <link href="../css/project.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <nav class="site-nav-bar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html#top">Jay<span>.</span>Krisell</a>
+        <a class="nav-back" href="../index.html#projects">&larr; All Projects</a>
+      </div>
+    </nav>
+
+    <header class="proj-hero">
+      <div class="proj-hero-grid"></div>
+      <div class="proj-hero-inner">
+        <div class="proj-eyebrow">FastAPI · Next.js · DuckDB · Alpaca Paper API</div>
+        <h1>AlphaForge (SignalProphet) — Quantitative Research Terminal</h1>
+        <p class="proj-lede">A personal paper-trading research terminal: live market data, multi-profile forecasts with calibrated confidence, and structured trade plans — built with hard safeguards so it can only ever trade paper money.</p>
+        <div class="proj-hero-actions">
+          <a class="btn-h btn-primary-h" href="https://github.com/SpaceCadetJ/AlphaForge" target="_blank" rel="noopener"><i class="fab fa-github" style="font-size:0.8rem"></i> View on GitHub</a>
+          <a class="btn-h btn-outline-h" href="../index.html#projects">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="proj-body">
+      <figure class="proj-shot">
+        <img src="../images/projects/alphaforge-dashboard.png" alt="AlphaForge dashboard">
+        <figcaption>DASHBOARD — PORTFOLIO TOTALS, TOP MOVERS, OPEN POSITIONS, AND WHAT THE MODEL SEES NOW</figcaption>
+      </figure>
+
+      <div class="proj-cols">
+        <div class="proj-main">
+          <h2>Overview</h2>
+          <p>AlphaForge wraps a pure-Python analytics engine in a full terminal UI. It pulls live market data, runs forecasts, scans a watchlist for setups, and turns each idea into a structured trade plan — entry zone, stop, dual targets, risk-to-reward, and a sizing cap. Orders can be placed manually on paper, or a continuous runner can evaluate the watchlist every bar and queue high-conviction proposals for approval from my phone. It is a decision-support and simulation tool; profitability is unproven and it is not financial advice.</p>
+
+          <h2>Paper-only, enforced in code</h2>
+          <p>The broker provider accepts exactly one base URL — Alpaca's paper API — and refuses to construct a client unless the paper flag is set, re-checking on every access. Every order then passes a funnel: an explicit confirm flag, the paper-only guard, an environment kill switch that can only deny, a per-fund kill switch (new funds default to trading off), hard size / position / daily-loss guardrails, and a risk engine that is the sole sizing authority. There is no live-trading path in the codebase.</p>
+
+          <h2>What it does</h2>
+          <ul>
+            <li><strong>Forecasts with honest confidence</strong> — momentum, mean-reversion, volatility-bounded, and Kalman filter profiles with Monte-Carlo bands, calibrated by split-conformal prediction intervals implemented in NumPy.</li>
+            <li><strong>Backtesting without leakage</strong> — walk-forward splits plus combinatorial purged cross-validation (CPCV) with purge and embargo windows, so training data can't leak future information into a test block.</li>
+            <li><strong>Options analysis</strong> — Black-Scholes pricing and Greeks, implied volatility by bisection, and contracts ranked by edge.</li>
+            <li><strong>Scanner &amp; command feed</strong> — a ranked, market-wide opportunity feed and per-ticker watchlist scans.</li>
+            <li><strong>Continuous runner</strong> — evaluates the watchlist every bar under deployment profiles (observer, advisor, approval-required, paper runner), with a pre-flight GO / NOT-READY check and a 30-minute approval queue.</li>
+            <li><strong>Probability oracle</strong> — compares model probabilities against prediction markets (Polymarket / Kalshi) with a calibration dashboard.</li>
+            <li><strong>Paper funds</strong> — multiple isolated paper funds, each with its own equity curve, risk panel, and trading controls.</li>
+          </ul>
+
+          <h2>How it's built</h2>
+          <p>A Next.js / React / TypeScript front end (installable PWA, reachable from my phone over Tailscale) talks to a FastAPI backend bound to loopback only; every request except the health check requires a bearer token. The analytics engine is pure Python (NumPy / Pandas). DuckDB — a single file — is the platform's memory. The codebase carries 1,725 backend tests and 70 frontend tests.</p>
+        </div>
+
+        <aside class="proj-side">
+          <h3>Tech Stack</h3>
+          <div class="chip-row">
+            <span class="chip">Python 3.12</span><span class="chip">FastAPI</span><span class="chip">NumPy</span>
+            <span class="chip">Pandas</span><span class="chip">Next.js 16</span><span class="chip">React 19</span>
+            <span class="chip">TypeScript</span><span class="chip">DuckDB</span><span class="chip">Alpaca API</span>
+            <span class="chip">Tailwind</span><span class="chip">PWA</span>
+          </div>
+          <h3>Facts</h3>
+          <div class="side-fact"><strong>Trading</strong> — Paper only, enforced in code</div>
+          <div class="side-fact"><strong>Data</strong> — Alpaca · Polygon · yfinance · Finnhub</div>
+          <div class="side-fact"><strong>Tests</strong> — 1,725 backend · 70 frontend</div>
+          <div class="side-fact"><strong>Access</strong> — Local + Tailscale, token-gated</div>
+        </aside>
+      </div>
+
+      <div class="proj-gallery" style="margin-top:2.5rem;">
+        <figure class="proj-shot">
+          <img src="../images/projects/alphaforge-command.png" alt="AlphaForge command page">
+          <figcaption>COMMAND — RANKED OPPORTUNITY FEED AND PENDING APPROVALS</figcaption>
+        </figure>
+        <figure class="proj-shot">
+          <img src="../images/projects/alphaforge-inference.png" alt="AlphaForge trade inference page">
+          <figcaption>TRADE INFERENCE — THE PLAN: ACTION, CONVICTION, ENTRY, STOP, TARGETS</figcaption>
+        </figure>
+        <figure class="proj-shot">
+          <img src="../images/projects/alphaforge-chart.png" alt="AlphaForge chart page">
+          <figcaption>CHART — CANDLES, INDICATORS, FORECAST OVERLAY, BAR REPLAY</figcaption>
+        </figure>
+        <figure class="proj-shot">
+          <img src="../images/projects/alphaforge-scanner.png" alt="AlphaForge scanner page">
+          <figcaption>SCANNER — WATCHLISTS RANKED BY SIGNAL</figcaption>
+        </figure>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-name">Jay Krisell</div>
+      <div class="f-sub">Electrical Engineer — Robotics &amp; Embedded Systems</div>
+      <div class="f-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </footer>
+
+  </body>
+</html>

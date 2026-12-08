@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RL Motion Imitation Research · Jay Krisell</title>
+    <meta name="description" content="Graduate research comparing PPO and AWR policy optimization for humanoid motion imitation in NVIDIA Isaac Gym, with MimicKit motion-capture replay and custom reward design.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../css/font-awesome/css/all.min.css?ver=1.2.2" rel="stylesheet">
+    <link href="../css/project.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <nav class="site-nav-bar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html#top">Jay<span>.</span>Krisell</a>
+        <a class="nav-back" href="../index.html#projects">&larr; All Projects</a>
+      </div>
+    </nav>
+
+    <header class="proj-hero">
+      <div class="proj-hero-grid"></div>
+      <div class="proj-hero-inner">
+        <div class="proj-eyebrow">PyTorch · Isaac Gym · MimicKit · PPO · AWR</div>
+        <h1>RL Motion Imitation Research</h1>
+        <p class="proj-lede">My graduate research at the University of Arkansas Cognitive Robotics Lab: teaching humanoid robots to imitate human motion, and measuring which policy optimizer actually learns it better.</p>
+        <div class="proj-hero-actions">
+          <a class="btn-h btn-primary-h" href="https://www.cogniboticslab.org/" target="_blank" rel="noopener"><i class="fas fa-flask" style="font-size:0.8rem"></i> Cognitive Robotics Lab</a>
+          <a class="btn-h btn-outline-h" href="../index.html#projects">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="proj-body">
+      <figure class="proj-shot">
+        <img src="../images/project-rl-research.jpg" alt="RL motion imitation research">
+        <figcaption>MOTION IMITATION — PHYSICS-BASED CHARACTER CONTROL IN ISAAC GYM</figcaption>
+      </figure>
+
+      <div class="proj-cols">
+        <div class="proj-main">
+          <h2>The question</h2>
+          <p>Motion imitation — training a simulated humanoid to reproduce reference motion-capture clips — is a standard way to get natural movement out of a robot. Two policy-optimization algorithms dominate the toolbox: PPO (proximal policy optimization) and AWR (advantage-weighted regression). My research, under Dr. Tuan Dang, compares them head-to-head on the same humanoid imitation tasks, in the same environments, so the comparison says something about the algorithms rather than the setup.</p>
+
+          <h2>The setup</h2>
+          <ul>
+            <li><strong>Simulation</strong> — NVIDIA Isaac Gym physics environments running many humanoid instances in parallel on the GPU.</li>
+            <li><strong>Reference motion</strong> — MimicKit motion-capture replay, retargeted to the humanoid for imitation.</li>
+            <li><strong>Training pipelines</strong> — PyTorch-based RL frameworks with custom reward functions shaped around pose, velocity, and end-effector tracking.</li>
+            <li><strong>Comparison discipline</strong> — shared environments and reward structures across PPO and AWR runs, so differences in learning speed and final motion quality are attributable to the optimizer.</li>
+          </ul>
+          <p>This research is the academic side of the same question my engineering work asks: how do you get a policy that learned in simulation to mean something on a real actuator? It feeds directly into the training pipelines at Kinetic Intelligence Labs.</p>
+        </div>
+
+        <aside class="proj-side">
+          <h3>Tech Stack</h3>
+          <div class="chip-row">
+            <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">Isaac Gym</span>
+            <span class="chip">MimicKit</span><span class="chip">PPO</span><span class="chip">AWR</span>
+            <span class="chip">Motion Capture</span>
+          </div>
+          <h3>Facts</h3>
+          <div class="side-fact"><strong>Lab</strong> — Cognitive Robotics Lab, University of Arkansas</div>
+          <div class="side-fact"><strong>Advisor</strong> — Dr. Tuan Dang</div>
+          <div class="side-fact"><strong>Focus</strong> — Humanoid motion imitation</div>
+          <div class="side-fact"><strong>Program</strong> — M.S. Electrical Engineering (in progress)</div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-name">Jay Krisell</div>
+      <div class="f-sub">Electrical Engineer — Robotics &amp; Embedded Systems</div>
+      <div class="f-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </footer>
+
+  </body>
+</html>

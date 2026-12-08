@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#0f172a"/>
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M0 600H1200M0 700H1200"/>
+    <path d="M100 0V800M200 0V800M300 0V800M400 0V800M500 0V800M600 0V800M700 0V800M800 0V800M900 0V800M1000 0V800M1100 0V800"/>
+  </g>
+  <g fill="none" stroke="#9D2235" stroke-width="3">
+    <rect x="470" y="215" width="260" height="150" rx="10"/>
+  </g>
+  <g font-family="monospace" font-size="20" fill="rgba(255,255,255,0.6)">
+    <text x="505" y="262">inspect_artifact</text>
+    <text x="505" y="298">inspect_members</text>
+    <text x="505" y="334">evidence · sha-256 ✓</text>
+  </g>
+  <text x="600" y="490" text-anchor="middle" font-family="monospace" font-size="54" font-weight="700" fill="#ffffff" letter-spacing="6">REACT</text>
+  <text x="600" y="545" text-anchor="middle" font-family="monospace" font-size="21" fill="rgba(255,255,255,0.5)" letter-spacing="3">REA PLATFORM — REVERSE-ENGINEERING WORKBENCH</text>
+  <text x="600" y="590" text-anchor="middle" font-family="monospace" font-size="19" fill="#E8B4BC" letter-spacing="2">170 MCP TOOLS · LOCAL-FIRST · WINDOWS</text>
+</svg>

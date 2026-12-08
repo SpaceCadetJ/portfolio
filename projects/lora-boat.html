@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LoRa Autonomous Boat Controller · Jay Krisell</title>
+    <meta name="description" content="An STM32F446 boat controller with a Reyax LoRa radio link and GPS position reporting — a senior-design build preserved and audited, with a V2 controller board redesign in progress.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../css/font-awesome/css/all.min.css?ver=1.2.2" rel="stylesheet">
+    <link href="../css/project.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <nav class="site-nav-bar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html#top">Jay<span>.</span>Krisell</a>
+        <a class="nav-back" href="../index.html#projects">&larr; All Projects</a>
+      </div>
+    </nav>
+
+    <header class="proj-hero">
+      <div class="proj-hero-grid"></div>
+      <div class="proj-hero-inner">
+        <div class="proj-eyebrow">STM32F446 · LoRa · GPS · KiCad</div>
+        <h1>LoRa Boat Controller</h1>
+        <p class="proj-lede">An RC boat run by a custom STM32 controller over a long-range LoRa radio link, reporting its GPS position back to the handset — preserved, audited, and being redesigned as the V2 board below.</p>
+        <div class="proj-hero-actions">
+          <a class="btn-h btn-primary-h" href="https://github.com/SpaceCadetJ/LoRa-Autonomous-Boat" target="_blank" rel="noopener"><i class="fab fa-github" style="font-size:0.8rem"></i> View on GitHub</a>
+          <a class="btn-h btn-outline-h" href="../index.html#projects">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="proj-body">
+
+      <div class="slider" id="boatSlider">
+        <div class="slider-track">
+          <div class="slider-slide">
+            <img src="../images/projects/lora-boat-single.jpg" alt="The completed boat with controller electronics installed">
+          </div>
+          <div class="slider-slide contain">
+            <img src="../images/projects/lora-pcb-v2-top.png" alt="LoRa Boat Controller V2 board render, top">
+          </div>
+          <div class="slider-slide contain">
+            <img src="../images/projects/lora-pcb-v2-bottom.png" alt="LoRa Boat Controller V2 board render, bottom">
+          </div>
+        </div>
+        <button class="slider-btn prev" aria-label="Previous image">&#8249;</button>
+        <button class="slider-btn next" aria-label="Next image">&#8250;</button>
+        <div class="slider-bar">
+          <div class="slider-caption" id="boatCaption">THE COMPLETED BOAT — CONTROLLER, LORA MODULE, AND GPS INSTALLED</div>
+          <div class="slider-dots"></div>
+        </div>
+      </div>
+
+      <div class="proj-cols">
+        <div class="proj-main">
+          <h2>Overview</h2>
+          <p>This project began as a University of Arkansas senior-design team build: an RC boat converted to run on a custom controller board instead of hobby electronics. An STM32F446RET microcontroller takes thrust and rudder commands from a handset over a Reyax RYLR LoRa module — a point-to-point addressed link at 915&nbsp;MHz — and turns them into 50&nbsp;Hz PWM for the propulsion ESC and steering servo. A GNSS receiver feeds NMEA sentences to the same controller, which parses and checksum-validates its position and broadcasts it back to the handset every five seconds.</p>
+
+          <h2>Preserved, reconstructed, audited</h2>
+          <p>The original board was designed in Cadence Allegro. I reconstructed the design in KiCad 9 so every sheet — MCU, LoRa module, GPS module, CAN bus, PWM outputs, power supply, debug — can be inspected, and built a searchable project viewer with the BOM and assembly evidence. The V1 firmware build is reproducible: the same source produces a bit-identical binary across builds.</p>
+          <p>The repo also carries an honest design review, because the audit found real problems: the fabricated V1 board routes the thrust and rudder outputs to each other's headers, the CAN transceiver is provisioned on the board but was never initialized in firmware (and one of its pins can't carry CAN on this MCU), and the V1 firmware has no link-loss failsafe — if the handset goes silent, the last command persists. Those findings are documented in the open, and they drive the redesign.</p>
+
+          <h2>The V2 redesign</h2>
+          <p>The V2 controller — the board in the gallery, an 80 × 46&nbsp;mm KiCad design — is my current iteration: a requirements-driven redesign (radio, navigation, power, actuators, debug) that fixes the V1 findings and adds a proper failsafe. Heading hold and waypoint navigation are written into the V2 requirements as targets; the V2 firmware so far is a board-identity diagnostic build, and I'll claim the navigation when it's running on the water, not before.</p>
+        </div>
+
+        <aside class="proj-side">
+          <h3>Tech Stack</h3>
+          <div class="chip-row">
+            <span class="chip">Embedded C</span><span class="chip">STM32F446</span><span class="chip">STM32 HAL</span>
+            <span class="chip">LoRa (Reyax RYLR)</span><span class="chip">GNSS / NMEA</span><span class="chip">PWM</span>
+            <span class="chip">KiCad 9</span><span class="chip">Allegro</span>
+          </div>
+          <h3>Facts</h3>
+          <div class="side-fact"><strong>Link</strong> — LoRa point-to-point, 915 MHz, SF12</div>
+          <div class="side-fact"><strong>Control</strong> — Thrust + rudder PWM (ESC / servo)</div>
+          <div class="side-fact"><strong>Telemetry</strong> — GPS position every 5 s</div>
+          <div class="side-fact"><strong>V2 board</strong> — 80 × 46 mm, redesign in progress</div>
+          <div class="side-fact"><strong>Origin</strong> — UARK senior-design team project (V1)</div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-name">Jay Krisell</div>
+      <div class="f-sub">Electrical Engineer — Robotics &amp; Embedded Systems</div>
+      <div class="f-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var slider = document.getElementById('boatSlider');
+        var track = slider.querySelector('.slider-track');
+        var slides = slider.querySelectorAll('.slider-slide');
+        var dotsWrap = slider.querySelector('.slider-dots');
+        var caption = document.getElementById('boatCaption');
+        var captions = [
+          'THE COMPLETED BOAT — CONTROLLER, LORA MODULE, AND GPS INSTALLED',
+          'LORA BOAT CONTROLLER V2 — BOARD RENDER, TOP',
+          'LORA BOAT CONTROLLER V2 — BOARD RENDER, BOTTOM'
+        ];
+        var idx = 0, startX = null;
+        slides.forEach(function (_, i) {
+          var d = document.createElement('button');
+          d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+          d.setAttribute('aria-label', 'Go to image ' + (i + 1));
+          d.addEventListener('click', function () { go(i); });
+          dotsWrap.appendChild(d);
+        });
+        var dots = dotsWrap.querySelectorAll('.slider-dot');
+        function go(i) {
+          idx = (i + slides.length) % slides.length;
+          track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+          dots.forEach(function (d, j) { d.classList.toggle('active', j === idx); });
+          caption.textContent = captions[idx];
+        }
+        slider.querySelector('.prev').addEventListener('click', function () { go(idx - 1); });
+        slider.querySelector('.next').addEventListener('click', function () { go(idx + 1); });
+        slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+        slider.addEventListener('touchend', function (e) {
+          if (startX === null) return;
+          var dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+          startX = null;
+        }, { passive: true });
+      })();
+    </script>
+
+  </body>
+</html>

@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jay Krisell — Robotics &amp; Embedded Systems</title>
-    <meta name="description" content="Jay Krisell — Electrical Engineer, Graduate Researcher, and Founder specializing in robotics, reinforcement learning, and embedded motor control.">
+    <meta name="description" content="Jay Krisell — Electrical Engineer specializing in robotics, controls, and embedded systems. Active Secret Clearance. U.S. Army veteran (15F helicopter electrician, Sergeant E-5). Lead Engineer at Kinetic Intelligence Labs.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -159,8 +159,28 @@
         font-size: 0.85rem;
         color: rgba(255,255,255,0.3);
         font-weight: 400;
+        margin-bottom: 1.25rem;
+      }
+      .hero-badges {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
         margin-bottom: 1.5rem;
       }
+      .hero-badge {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.88);
+        border: 1px solid rgba(232,180,188,0.45);
+        background: rgba(157,34,53,0.18);
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+      }
+      .hero-badge i { color: var(--accent-subtle); margin-right: 0.4rem; }
       .hero-social {
         display: flex;
         gap: 1rem;
@@ -473,11 +493,16 @@
         line-height: 1.3;
       }
       .proj-info p { font-size: 0.88rem; color: var(--ink-3); }
+      .proj-info .proj-links {
+        display: flex;
+        gap: 0.5rem 1.5rem;
+        flex-wrap: wrap;
+        margin-top: 0.9rem;
+      }
       .proj-info .proj-link {
         display: inline-flex;
         align-items: center;
         gap: 0.3rem;
-        margin-top: 0.75rem;
         font-size: 0.82rem;
         font-weight: 600;
         color: var(--accent);
@@ -485,6 +510,8 @@
         transition: gap 0.2s;
       }
       .proj-info .proj-link:hover { gap: 0.6rem; }
+      .proj-info .proj-link-ext { color: var(--ink-3); }
+      .proj-info .proj-link-ext:hover { color: var(--accent); }
 
       .proj-small-grid {
         display: grid;
@@ -550,7 +577,7 @@
         height: 66px;
         border-radius: 50%;
         background: var(--navy);
-        color: #090000;
+        color: #fff;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -679,12 +706,16 @@
         <h1 data-aos="fade-up" data-aos-delay="100">Jay C. Krisell</h1>
         <div class="subtitle" data-aos="fade-up" data-aos-delay="200">Electrical Engineer &mdash; Robotics &amp; Embedded Systems</div>
         <div class="subtitle-small" data-aos="fade-up" data-aos-delay="250">Graduate Researcher &middot; University of Arkansas</div>
+        <div class="hero-badges" data-aos="fade-up" data-aos-delay="275">
+          <span class="hero-badge"><i class="fas fa-shield-alt"></i>Active Secret Clearance</span>
+          <span class="hero-badge"><i class="fas fa-medal"></i>U.S. Army &middot; 15F Helicopter Electrician &middot; Sergeant (E-5) &middot; 2019&ndash;2025</span>
+        </div>
         <div class="hero-social" data-aos="fade-up" data-aos-delay="300">
           <a href="https://www.linkedin.com/in/jay-krisell-b65872224/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
           <a href="https://github.com/SpaceCadetJ" title="GitHub"><i class="fab fa-github"></i></a>
         </div>
         <div class="hero-btns" data-aos="fade-up" data-aos-delay="400">
-          <a class="btn-h btn-primary-h" href="Jay_Krisell_CV_2025.pdf"><i class="fas fa-download" style="font-size:0.75rem"></i> Download CV</a>
+          <a class="btn-h btn-primary-h" href="Jay-Krisell-Resume.pdf"><i class="fas fa-download" style="font-size:0.75rem"></i> Download Resume</a>
           <a class="btn-h btn-outline-h" href="#contact">Get In Touch</a>
         </div>
       </div>
@@ -696,8 +727,8 @@
       <div class="section-title" data-aos="fade-up">Who I Am</div>
       <div class="about-grid">
         <div class="about-text" data-aos="fade-up" data-aos-delay="100">
-          <p>I'm a graduate researcher at the University of Arkansas Cognitive Robotics Lab and the founder of Kinetic Intelligence Labs. My work sits at the intersection of reinforcement learning, embedded control systems, and robotic actuator design.</p>
-          <p>Before grad school, I spent six years as an Army aviation electrician maintaining helicopter avionics on UH-60 and UH-72 airframes, which gave me a deep respect for safety-critical systems and rigorous test procedures.</p>
+          <p>I'm a graduate researcher at the University of Arkansas Cognitive Robotics Lab and Lead Engineer at Kinetic Intelligence Labs. My work sits at the intersection of reinforcement learning, embedded control systems, and robotic actuator design. I hold an active Secret clearance.</p>
+          <p>Before grad school, I spent six years as a U.S. Army helicopter electrician (15F, Sergeant E-5) maintaining avionics on UH-60 and UH-72 airframes, which gave me a deep respect for safety-critical systems and rigorous test procedures. These days I also service commercial control systems — Siemens PLC-based HVAC controls and standby generators — at Genesis Comfort Solutions.</p>
           <p>My goal is to bridge the gap between academic robotics research and commercially viable robotic hardware &mdash; bringing RL-trained motor control from simulation to production-grade embedded systems.</p>
         </div>
         <div data-aos="fade-up" data-aos-delay="200">
@@ -774,6 +805,24 @@
 
           <div class="tl-item" data-aos="fade-up" data-aos-delay="0">
             <div class="tl-card">
+              <div class="tl-role">HVACR Technician — Commercial Controls Service</div>
+              <div class="tl-org">Genesis Comfort Solutions</div>
+              <div class="tl-meta">May 2026 – Present &middot; Greenbrier, AR</div>
+              <div class="tl-body">Service and troubleshoot commercial HVAC control systems built on Siemens programmable logic controllers (PLCs); resolve control, sensor, and electrical faults across residential and commercial sites. Install and change out HVAC equipment and standby generators (Generac, ~28 kW class), including gas and electrical work; perform preventative maintenance.</div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-aos="fade-up" data-aos-delay="50">
+            <div class="tl-card">
+              <div class="tl-role">Lead Engineer — Motor Control Hardware</div>
+              <div class="tl-org">Kinetic Intelligence Labs — TITAN FOC</div>
+              <div class="tl-meta">Oct 2025 – Present</div>
+              <div class="tl-body">Designed the TITAN FOC motor controller for robotic actuators: a circular 6-layer PCB around an STM32G474 MCU and DRV8353 three-phase gate driver, with AS5047P magnetic encoder and CAN bus interface — and the 20 kHz field-oriented-control firmware that runs on it.</div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="tl-card">
               <div class="tl-role">Graduate Research Assistant</div>
               <div class="tl-org">Cognitive Robotics Lab — University of Arkansas</div>
               <div class="tl-meta">Jan 2025 – Present &middot; Fayetteville, AR</div>
@@ -783,10 +832,10 @@
 
           <div class="tl-item" data-aos="fade-up" data-aos-delay="100">
             <div class="tl-card">
-              <div class="tl-role">Aviation Electrician (15F) — Sergeant</div>
-              <div class="tl-org">U.S. Army National Guard</div>
+              <div class="tl-role">Avionics Technician (15F Aircraft Electrician) — Sergeant (E-5)</div>
+              <div class="tl-org">U.S. Army</div>
               <div class="tl-meta">Dec 2019 – Dec 2025 &middot; Camp Robinson, AR</div>
-              <div class="tl-body">Led avionics maintenance on UH-60 and UH-72 airframes: sensors, communications, imaging systems, and IVHMS. Supervised maintenance teams and maintained readiness documentation as NCO. Completed 7-month AIT at JBLE Fort Eustis covering UH-60/CH-47 helicopter avionics systems.</div>
+              <div class="tl-body">Maintained and troubleshot UH-60 and UH-72 avionics — sensors, communications, imaging systems, IVHMS, flight instruments — to specification under strict safety and readiness standards; held an active Secret clearance throughout. Trained and supervised maintenance teams as a non-commissioned officer; managed readiness documentation. Completed 7-month avionics AIT at JBLE Fort Eustis (UH-60/CH-47 systems); earned FAA aviation maintainer certification.</div>
             </div>
           </div>
 
@@ -840,67 +889,146 @@
       <div class="section-label" data-aos="fade-up">// Projects</div>
       <div class="section-title" data-aos="fade-up">Featured Work</div>
 
-      <!-- KIL / TITAN FOC -->
+<!-- TradeOn -->
       <div class="proj-featured" data-aos="fade-up" data-aos-delay="0">
+        <div class="proj-inner">
+          <img class="proj-img" src="images/projects/tradeon-panel.svg" alt="TradeOn — field-service business platform">
+          <div class="proj-info">
+            <div class="proj-tech">FastAPI &middot; PostgreSQL &middot; React / TypeScript &middot; Docker</div>
+            <h3>TradeOn — Field-Service Business Platform</h3>
+            <p>A local-first business system for service companies: scheduling, invoicing, purchasing, time clock, and document intake, running on a box inside the business — in daily production use, and fully operational when the internet isn't.</p>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/tradeon.html">Project Details &rarr;</a>
+              <a class="proj-link proj-link-ext" href="https://www.tradeonfield.io" target="_blank" rel="noopener">tradeonfield.io &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TITAN FOC -->
+      <div class="proj-featured reverse" data-aos="fade-up" data-aos-delay="100">
         <div class="proj-inner">
           <img class="proj-img" src="images/project-titan-foc.jpg" alt="TITAN FOC Motor Controller">
           <div class="proj-info">
-            <div class="proj-tech">KiCad &middot; STM32G474 &middot; DRV8353RS &middot; 6-Layer PCB</div>
-            <h3>Kinetic Intelligence Labs &mdash; TITAN FOC v8.2</h3>
-            <p>Custom 50.25mm circular brushless motor controller for robotic actuators. 212 components, hierarchical schematic architecture. Founded KIL to commercialize FOC controllers and RL-based training systems for robotics and EV markets.</p>
-            <a class="proj-link" href="https://spacecadetj.github.io/kil-website/">Visit KIL Website &rarr;</a>
+            <div class="proj-tech">STM32G474 &middot; DRV8353 &middot; AS5047P &middot; CAN-FD &middot; 6-Layer PCB</div>
+            <h3>TITAN FOC — Motor Controller for Robotic Actuators</h3>
+            <p>A circular 6-layer field-oriented-control board and its 20 kHz C firmware, designed to live inside a robotic actuator — T-Motor U5 behind an 8:1 cycloidal gearbox. My work as Lead Engineer at Kinetic Intelligence Labs.</p>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/titan-foc.html">Project Details &rarr;</a>
+              <a class="proj-link proj-link-ext" href="https://spacecadetj.github.io/kil-website/" target="_blank" rel="noopener">KIL Website &#8599;</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- RL Research -->
+      <!-- KIL Platform -->
+      <div class="proj-featured" data-aos="fade-up" data-aos-delay="0">
+        <div class="proj-inner">
+          <img class="proj-img" src="images/projects/kil-platform-panel.svg" alt="KIL Robotics Platform — web control console">
+          <div class="proj-info">
+            <div class="proj-tech">FastAPI &middot; ROS 2 &middot; WebSocket &middot; MuJoCo &middot; SLAM</div>
+            <h3>KIL Robotics Platform — Web Control Console</h3>
+            <p>One browser console that finds a TurtleBot3 on the network, connects over a ROS bridge, and drives it — depth and LiDAR mapping beside a live digital twin, WASD teleop, click-to-navigate, persistent maps, and a map-building studio.</p>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/kil-platform.html">Project Details &rarr;</a>
+              <a class="proj-link proj-link-ext" href="https://github.com/SpaceCadetJ/Kinetic-Intelligence-Platform" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Robotic Arm -->
       <div class="proj-featured reverse" data-aos="fade-up" data-aos-delay="100">
         <div class="proj-inner">
-          <img class="proj-img" src="images/project-rl-research.jpg" alt="RL Motion Imitation Research">
+          <img class="proj-img" src="images/projects/arm-viewer-pick-place.png" alt="Robotic arm carrying a block in the 3D viewer">
           <div class="proj-info">
-            <div class="proj-tech">PyTorch &middot; IsaacGym &middot; MimicKit &middot; PPO &middot; AWR</div>
-            <h3>RL Motion Imitation Research</h3>
-            <p>Comparing Proximal Policy Optimization and Advantage-Weighted Regression for humanoid motion imitation in NVIDIA IsaacGym. Physics-based simulation with MimicKit motion capture replay.</p>
-            <a class="proj-link" href="https://www.cogniboticslab.org/">Check out Cognitive Robotics Lab &rarr;</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Boat Fleet -->
-      <div class="proj-featured" data-aos="fade-up" data-aos-delay="200">
-        <div class="proj-inner">
-          <img class="proj-img" src="images/project-lora-fleet.jpg" alt="LoRa Autonomous Boat Fleet">
-          <div class="proj-info">
-            <div class="proj-tech">STM32F446 &middot; LoRa Mesh &middot; GPS &middot; CAN Bus</div>
-            <h3>LoRa Autonomous RC Boat Fleet</h3>
-            <p>Custom control boards with LoRa mesh networking, GPS waypoint navigation, CAN bus telemetry, and multi-agent formation control for coordinated autonomous surface vehicles.</p>
-            <a class="proj-link" href="https://github.com/SpaceCadetJ">View on GitHub &rarr;</a>
+            <div class="proj-tech">Jetson &middot; SimpleFOC &middot; FastAPI &middot; ROS 2 &middot; OpenSCAD</div>
+            <h3>Robotic Arm — Hardware, Digital Twin &amp; Simulator</h3>
+            <p>A 4-DOF arm built end to end: parametric CAD, per-joint FOC firmware, and a Jetson control server with a live Three.js digital twin — plus a ROS 2 simulator whose viewer plans and executes pick-and-place itself.</p>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/robotic-arm.html">Project Details &rarr;</a>
+              <a class="proj-link proj-link-ext" href="https://github.com/SpaceCadetJ/Robotic-Arm-Project" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Humanoid Sim -->
-      <div class="proj-featured reverse" data-aos="fade-up" data-aos-delay="0">
+      <div class="proj-featured" data-aos="fade-up" data-aos-delay="0">
         <div class="proj-inner">
           <img class="proj-img" src="images/project-humanoid-sim.jpg" alt="Humanoid Robot Simulation">
           <div class="proj-info">
-            <div class="proj-tech">ROS2 &middot; Gazebo &middot; URDF &middot; C++ &middot; Python</div>
-            <h3>Humanoid Robot Simulation</h3>
-            <p>24-degree-of-freedom humanoid in ROS2 Humble and Gazebo with a full URDF model, TF transform tree, C++ and Python controller nodes, ros2_control joint trajectory interface, and scripted mission replay for gait cycle analysis.</p>
-            <a class="proj-link" href="https://github.com/SpaceCadetJ">View on GitHub &rarr;</a>
+            <div class="proj-tech">MuJoCo &middot; Gymnasium &middot; PPO &middot; URDF &middot; ONNX</div>
+            <h3>Humanoid Simulation &amp; Training Platform</h3>
+            <p>Unitree H1 locomotion training — 19 revolute joints, Raibert + LIPM walking control, PPO with domain randomization — alongside my own TITAN biped, carried from URDF to MuJoCo to a checker-validated ONNX policy export.</p>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/humanoid-simulation.html">Project Details &rarr;</a>
+              <a class="proj-link proj-link-ext" href="https://github.com/SpaceCadetJ/Kinetic-Intelligence-Lab" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Arm Simulator -->
-      <div class="proj-featured" data-aos="fade-up" data-aos-delay="100">
+      <!-- AlphaForge -->
+      <div class="proj-featured reverse" data-aos="fade-up" data-aos-delay="100">
         <div class="proj-inner">
-          <img class="proj-img" src="images/project-arm-gui.jpg" alt="Robotic Arm Simulator">
+          <img class="proj-img" src="images/projects/alphaforge-dashboard.png" alt="AlphaForge dashboard">
           <div class="proj-info">
-            <div class="proj-tech">Python &middot; Tkinter &middot; IK/FK &middot; Kinematics</div>
-            <h3>Robotic Arm Simulator &amp; GUI</h3>
-            <p>Adjustable-DOF arm simulator with Tkinter GUI supporting full range-of-motion remote control, real-time inverse and forward kinematics computation, end-effector position tracking, collision detection, and 3D visualization.</p>
-            <a class="proj-link" href="https://github.com/SpaceCadetJ">View on GitHub &rarr;</a>
+            <div class="proj-tech">FastAPI &middot; Next.js &middot; DuckDB &middot; Alpaca Paper API</div>
+            <h3>AlphaForge (SignalProphet) — Research Terminal</h3>
+            <p>A paper-trading quantitative research terminal: calibrated forecasts, leakage-free CPCV backtests, options analysis, and a continuous runner with an approval queue. Paper-only is enforced in code — there is no live-trading path.</p>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/alphaforge.html">Project Details &rarr;</a>
+              <a class="proj-link proj-link-ext" href="https://github.com/SpaceCadetJ/AlphaForge" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RL Research -->
+      <div class="proj-featured" data-aos="fade-up" data-aos-delay="0">
+        <div class="proj-inner">
+          <img class="proj-img" src="images/project-rl-research.jpg" alt="RL Motion Imitation Research">
+          <div class="proj-info">
+            <div class="proj-tech">PyTorch &middot; Isaac Gym &middot; MimicKit &middot; PPO &middot; AWR</div>
+            <h3>RL Motion Imitation Research</h3>
+            <p>Graduate research comparing Proximal Policy Optimization and Advantage-Weighted Regression for humanoid motion imitation in NVIDIA Isaac Gym — physics-based simulation with MimicKit motion-capture replay and custom reward design.</p>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/rl-motion-imitation.html">Project Details &rarr;</a>
+              <a class="proj-link proj-link-ext" href="https://www.cogniboticslab.org/" target="_blank" rel="noopener">Cognitive Robotics Lab &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LoRa Boat -->
+      <div class="proj-featured reverse" data-aos="fade-up" data-aos-delay="100">
+        <div class="proj-inner">
+          <img class="proj-img" src="images/projects/lora-boat-single.jpg" alt="The completed LoRa boat with electronics installed">
+          <div class="proj-info">
+            <div class="proj-tech">STM32F446 &middot; LoRa &middot; GPS &middot; KiCad</div>
+            <h3>LoRa Boat Controller</h3>
+            <p>An RC boat on a custom STM32 controller: thrust and rudder over a 915 MHz LoRa link, GPS position reported back every five seconds. A senior-design build I reconstructed in KiCad, audited honestly, and am redesigning as the V2 board.</p>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/lora-boat.html">Project Details &rarr;</a>
+              <a class="proj-link proj-link-ext" href="https://github.com/SpaceCadetJ/LoRa-Autonomous-Boat" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REACT -->
+      <div class="proj-featured" data-aos="fade-up" data-aos-delay="0">
+        <div class="proj-inner">
+          <img class="proj-img" src="images/projects/react-panel.svg" alt="REACT — REA Platform">
+          <div class="proj-info">
+            <div class="proj-tech">TypeScript &middot; React &middot; MCP &middot; Node</div>
+            <h3>REACT — the REA Platform</h3>
+            <p>A local-first reverse-engineering workbench for Windows: a per-project analysis engine, 170 tiered MCP tools for agents, SHA-256-hashed evidence, and a workbench that turns references into testable build plans — no model required.</p>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/react.html">Project Details &rarr;</a>
+              <a class="proj-link proj-link-ext" href="https://github.com/SpaceCadetJ" target="_blank" rel="noopener">GitHub Profile &#8599;</a>
+            </div>
           </div>
         </div>
       </div>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Humanoid Simulation &amp; Training · Jay Krisell</title>
+    <meta name="description" content="Humanoid simulation and training: a Unitree H1 model in MuJoCo with a walking controller and PPO training pipeline, plus my own TITAN biped — URDF, MuJoCo model, and ONNX policy export.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../css/font-awesome/css/all.min.css?ver=1.2.2" rel="stylesheet">
+    <link href="../css/project.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <nav class="site-nav-bar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html#top">Jay<span>.</span>Krisell</a>
+        <a class="nav-back" href="../index.html#projects">&larr; All Projects</a>
+      </div>
+    </nav>
+
+    <header class="proj-hero">
+      <div class="proj-hero-grid"></div>
+      <div class="proj-hero-inner">
+        <div class="proj-eyebrow">MuJoCo · Gymnasium · PPO · URDF · ONNX</div>
+        <h1>Humanoid Simulation &amp; Training Platform</h1>
+        <p class="proj-lede">Two humanoids in one stack: a Unitree H1 integrated for locomotion training, and TITAN — my own biped design — carried from URDF through MuJoCo to a trained, exportable policy.</p>
+        <div class="proj-hero-actions">
+          <a class="btn-h btn-primary-h" href="https://github.com/SpaceCadetJ/Kinetic-Intelligence-Lab" target="_blank" rel="noopener"><i class="fab fa-github" style="font-size:0.8rem"></i> View on GitHub</a>
+          <a class="btn-h btn-outline-h" href="../index.html#projects">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="proj-body">
+      <figure class="proj-shot">
+        <img src="../images/project-humanoid-sim.jpg" alt="Humanoid robot simulation">
+        <figcaption>HUMANOID SIMULATION — TRAINING LOCOMOTION IN MUJOCO</figcaption>
+      </figure>
+
+      <div class="proj-cols">
+        <div class="proj-main">
+          <h2>Unitree H1 — integration &amp; locomotion</h2>
+          <p>The H1 side integrates the full Unitree H1 description — a 19-revolute-joint URDF with its mesh set, plus MJCF models — into the KIL platform. On top of it sits a MuJoCo bipedal environment with a Raibert + LIPM walking controller and a Gymnasium training pipeline: PPO with domain randomization, an actuator-network model, and teacher/student training modules. A custom URDF parser and a ROS 2 bridge feed live robot state into the same tooling, and trained policies export to ONNX for edge deployment.</p>
+
+          <h2>TITAN biped — my own design, end to end</h2>
+          <p>The TITAN biped is the design the TITAN FOC controller exists for. It exists in the repo as a ROS 2 description package (8-joint URDF with a display launch), a MuJoCo model with eleven actuators, and a reinforcement-learning pipeline: a Gymnasium environment with its own kinematics module, PPO training through Stable-Baselines3 with vectorized environments and observation normalization, evaluation, and an ONNX export step that validates the exported actor with the ONNX checker before it ships anywhere. An Isaac Gym configuration and the CAN protocol utilities for the actuator bus round it out.</p>
+
+          <h2>Why both</h2>
+          <p>The H1 work proves the pipeline against a known, well-modeled robot. The TITAN work is where the pipeline has to earn it — my geometry, my actuators, my controller — which is the entire point of building the motor controller and the simulator in the same lab.</p>
+        </div>
+
+        <aside class="proj-side">
+          <h3>Tech Stack</h3>
+          <div class="chip-row">
+            <span class="chip">Python</span><span class="chip">MuJoCo</span><span class="chip">Gymnasium</span>
+            <span class="chip">Stable-Baselines3</span><span class="chip">PPO</span><span class="chip">PyTorch</span>
+            <span class="chip">URDF / MJCF</span><span class="chip">ROS 2</span><span class="chip">ONNX</span>
+          </div>
+          <h3>Facts</h3>
+          <div class="side-fact"><strong>H1 model</strong> — 19 revolute joints, full mesh set</div>
+          <div class="side-fact"><strong>Walking control</strong> — Raibert + LIPM</div>
+          <div class="side-fact"><strong>TITAN biped</strong> — 8-joint URDF, 11 MuJoCo actuators</div>
+          <div class="side-fact"><strong>Export</strong> — ONNX, checker-validated</div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-name">Jay Krisell</div>
+      <div class="f-sub">Electrical Engineer — Robotics &amp; Embedded Systems</div>
+      <div class="f-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </footer>
+
+  </body>
+</html>

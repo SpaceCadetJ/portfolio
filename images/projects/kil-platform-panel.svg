@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#0f172a"/>
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M0 600H1200M0 700H1200"/>
+    <path d="M100 0V800M200 0V800M300 0V800M400 0V800M500 0V800M600 0V800M700 0V800M800 0V800M900 0V800M1000 0V800M1100 0V800"/>
+  </g>
+  <g fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2">
+    <rect x="330" y="215" width="240" height="150" rx="10"/>
+    <rect x="630" y="215" width="240" height="150" rx="10"/>
+  </g>
+  <path d="M570 290h60" stroke="#9D2235" stroke-width="3"/>
+  <g font-family="monospace" font-size="19" fill="rgba(255,255,255,0.6)" text-anchor="middle">
+    <text x="450" y="278">STUDIO</text>
+    <text x="450" y="312">map · twin · teleop</text>
+    <text x="750" y="278">JETSON · ROS 2</text>
+    <text x="750" y="312">lidar · depth · OpenCR</text>
+  </g>
+  <text x="600" y="490" text-anchor="middle" font-family="monospace" font-size="46" font-weight="700" fill="#ffffff" letter-spacing="4">KIL PLATFORM</text>
+  <text x="600" y="545" text-anchor="middle" font-family="monospace" font-size="21" fill="rgba(255,255,255,0.5)" letter-spacing="3">WEB CONTROL CONSOLE FOR ROBOTS</text>
+  <text x="600" y="590" text-anchor="middle" font-family="monospace" font-size="19" fill="#E8B4BC" letter-spacing="2">SCAN · CONNECT · MAP · NAVIGATE</text>
+</svg>

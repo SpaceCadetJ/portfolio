@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REACT — REA Platform · Jay Krisell</title>
+    <meta name="description" content="REACT (the REA Platform) is a local-first reverse-engineering and research workbench for Windows, built around the REA analysis engine and its 170 MCP tools.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../css/font-awesome/css/all.min.css?ver=1.2.2" rel="stylesheet">
+    <link href="../css/project.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <nav class="site-nav-bar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html#top">Jay<span>.</span>Krisell</a>
+        <a class="nav-back" href="../index.html#projects">&larr; All Projects</a>
+      </div>
+    </nav>
+
+    <header class="proj-hero">
+      <div class="proj-hero-grid"></div>
+      <div class="proj-hero-inner">
+        <div class="proj-eyebrow">TypeScript · React · MCP · Node</div>
+        <h1>REACT — the REA Platform</h1>
+        <p class="proj-lede">A local-first reverse-engineering and research workbench for Windows, built around the REA analysis engine — 170 tools, a per-project engine for every project, and evidence you can verify by hash.</p>
+        <div class="proj-hero-actions">
+          <a class="btn-h btn-primary-h" href="https://github.com/SpaceCadetJ" target="_blank" rel="noopener"><i class="fab fa-github" style="font-size:0.8rem"></i> GitHub Profile</a>
+          <a class="btn-h btn-outline-h" href="../index.html#projects">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="proj-body">
+      <figure class="proj-shot">
+        <img src="../images/projects/react-panel.svg" alt="REACT — REA Platform">
+        <figcaption>REACT · REA PLATFORM — PRIVATE REPOSITORY, DESCRIPTION ONLY</figcaption>
+      </figure>
+
+      <div class="proj-cols">
+        <div class="proj-main">
+          <h2>Overview</h2>
+          <p>REACT is the platform I built around REA, a reverse-engineering analysis engine. A small daemon running on loopback gives every project its own REA engine process, records every tool call as a job, keeps the engine's Evidence as hashed files, and serves three faces of the same system: a desktop-style app, a REST + SSE API, and a per-project MCP endpoint that agents like Claude Code or Codex can connect to.</p>
+          <p>Everything deterministic runs on the machine. The optional cloud assistant is off until enabled per project — and a local-only switch removes that path entirely.</p>
+
+          <h2>What it does</h2>
+          <ul>
+            <li><strong>170 MCP tools, tiered by effect</strong> — 82 read, 13 writes, 68 external, 7 destructive. Forms are generated from each tool's JSON Schema; anything beyond a read requires confirmation.</li>
+            <li><strong>The Workbench</strong> — turns several references into one testable build plan <em>without calling a model</em>: per-reference observations (observed / inferred / absent / unknown), a Venn comparison of up to three references, a comparison matrix, and a selected build with acceptance criteria, exportable as a dossier.</li>
+            <li><strong>Durable Evidence</strong> — every evidence record is SHA-256 hashed on write and checked on every read; projects export and restore in REA bundle format, with restore re-authenticating every record.</li>
+            <li><strong>Jobs, not side effects</strong> — every call from the UI, an agent, or the daemon itself is a job on one shared path (queued → running → succeeded / failed / cancelled / denied), streamed live over SSE. Approvals can only be decided from the app window, never with a token.</li>
+            <li><strong>Scope gate for third-party code</strong> — projects I don't own are limited by an explicit allowlist (127 of the 170 tools: static analysis, the evidence ledger, passive page inspection). Scenario automation, script export, runtime observation, and device tools are blocked.</li>
+            <li><strong>Containment</strong> — path arguments are resolved against the project folder (junctions and symlinks included); anything outside it, UNC, or device paths waits for approval.</li>
+          </ul>
+
+          <h2>How it's built</h2>
+          <p>TypeScript end to end: a Hono server the daemon runs directly under Node's type stripping, a React 19 + Vite front end, Zod validation, and SQLite stores for platform and workbench state. The REA engine (<span style="font-family:var(--mono);font-size:0.9em;">rea-agents</span> 6.4.0) runs as one stdio process per project from a small pool. The SQUIN side of the workspace — local inference, device archives, and sensor processing under explicit authority boundaries — is kept as a separate set of architecture and contract documents, deliberately not wired into the workbench UI.</p>
+        </div>
+
+        <aside class="proj-side">
+          <h3>Tech Stack</h3>
+          <div class="chip-row">
+            <span class="chip">TypeScript</span><span class="chip">React 19</span><span class="chip">Vite</span>
+            <span class="chip">Hono</span><span class="chip">Node 24</span><span class="chip">MCP SDK</span>
+            <span class="chip">SQLite</span><span class="chip">Zod</span>
+          </div>
+          <h3>Facts</h3>
+          <div class="side-fact"><strong>Tools</strong> — 170 MCP tools (REA 6.4.0)</div>
+          <div class="side-fact"><strong>Platform</strong> — Windows-first, local-first, single-user</div>
+          <div class="side-fact"><strong>Evidence</strong> — SHA-256 hashed, verified on read</div>
+          <div class="side-fact"><strong>Repository</strong> — Private</div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-name">Jay Krisell</div>
+      <div class="f-sub">Electrical Engineer — Robotics &amp; Embedded Systems</div>
+      <div class="f-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </footer>
+
+  </body>
+</html>

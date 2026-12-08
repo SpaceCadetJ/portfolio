@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TradeOn — Field-Service Business Platform · Jay Krisell</title>
+    <meta name="description" content="TradeOn is a local-first business platform for service companies — scheduling, invoicing, purchasing, time clock, and document intake, running on a box inside the business.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../css/font-awesome/css/all.min.css?ver=1.2.2" rel="stylesheet">
+    <link href="../css/project.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <nav class="site-nav-bar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html#top">Jay<span>.</span>Krisell</a>
+        <a class="nav-back" href="../index.html#projects">&larr; All Projects</a>
+      </div>
+    </nav>
+
+    <header class="proj-hero">
+      <div class="proj-hero-grid"></div>
+      <div class="proj-hero-inner">
+        <div class="proj-eyebrow">FastAPI · PostgreSQL · React / TypeScript · Docker</div>
+        <h1>TradeOn — Field-Service Business Platform</h1>
+        <p class="proj-lede">A local-first business system for service companies. TradeOn runs a shop from a box inside the building — customers, jobs, invoices, and paperwork keep working even when the internet doesn't.</p>
+        <div class="proj-hero-actions">
+          <a class="btn-h btn-primary-h" href="https://www.tradeonfield.io" target="_blank" rel="noopener"><i class="fas fa-globe" style="font-size:0.75rem"></i> tradeonfield.io</a>
+          <a class="btn-h btn-outline-h" href="../index.html#projects">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="proj-body">
+      <figure class="proj-shot">
+        <img src="../images/projects/tradeon-panel.svg" alt="TradeOn — field-service business platform">
+        <figcaption>TRADEON · LOCAL-FIRST BUSINESS PLATFORM</figcaption>
+      </figure>
+
+      <div class="proj-cols">
+        <div class="proj-main">
+          <h2>Overview</h2>
+          <p>TradeOn is the business system I designed and built for service companies — the shops that currently piece together their operation from paper tickets, spreadsheets, and three or four disconnected apps. It covers the whole day-to-day of a service business in one system, and it is in daily production use at a working service shop.</p>
+          <p>The defining choice is where it runs: on a small server inside the business itself. The shop's data lives on their box, the app keeps running through internet outages, and a nightly backup goes to a drive the owner holds. Nothing about a shop's day depends on somebody else's cloud being up.</p>
+
+          <h2>What it does</h2>
+          <ul>
+            <li><strong>Customers &amp; equipment</strong> — customer records with their installed equipment, service history, and job sites.</li>
+            <li><strong>Job scheduling</strong> — dispatch and track jobs from booking through completion, with crews and time attached to each job.</li>
+            <li><strong>Invoicing</strong> — invoices built from the job itself, with sales tax computed from sourced, effective-dated tax rules instead of a hand-typed rate.</li>
+            <li><strong>Materials &amp; purchasing</strong> — parts, purchase orders, and supplier records tied back to the jobs that used them.</li>
+            <li><strong>Time clock &amp; payroll prep</strong> — technician time recorded against jobs and rolled up for payroll.</li>
+            <li><strong>Per-job profit reporting</strong> — revenue, materials, and labor on the same job, so a shop can see what work actually made money.</li>
+            <li><strong>Document intake</strong> — paper scans (invoices, checks, supplier bills) are read and turned into structured records that wait for a human to confirm them.</li>
+          </ul>
+
+          <h2>How it's built</h2>
+          <p>TradeOn is a multi-tenant, role-based progressive web app — owner, office, and technician roles each see the view their work needs. FastAPI and PostgreSQL services sit behind a React / TypeScript front end, packaged in Docker so the same build runs on a shop's box and in testing. Because the data is the business, the system is strict about it: records are created from evidence, money actions wait for a human, and the app refuses operations that would corrupt the ledger rather than guessing.</p>
+        </div>
+
+        <aside class="proj-side">
+          <h3>Tech Stack</h3>
+          <div class="chip-row">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span>
+            <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">PWA</span>
+            <span class="chip">Docker</span><span class="chip">Linux</span>
+          </div>
+          <h3>Facts</h3>
+          <div class="side-fact"><strong>Status</strong> — Live in production</div>
+          <div class="side-fact"><strong>Deployment</strong> — On-premise box, local-first</div>
+          <div class="side-fact"><strong>Offline</strong> — Full operation without internet</div>
+          <div class="side-fact"><strong>Users</strong> — Owner / office / technician roles</div>
+          <div class="side-fact"><strong>Site</strong> — <a href="https://www.tradeonfield.io" target="_blank" rel="noopener">www.tradeonfield.io</a></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-name">Jay Krisell</div>
+      <div class="f-sub">Electrical Engineer — Robotics &amp; Embedded Systems</div>
+      <div class="f-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </footer>
+
+  </body>
+</html>

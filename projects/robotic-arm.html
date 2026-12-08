@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Robotic Arm — Hardware, Digital Twin &amp; ROS 2 Simulator · Jay Krisell</title>
+    <meta name="description" content="A 4-DOF robotic arm designed end to end — CAD, per-joint FOC firmware, a Jetson-hosted control server with a live digital twin — plus a ROS 2 arm simulator with GUI and 3D viewer.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../css/font-awesome/css/all.min.css?ver=1.2.2" rel="stylesheet">
+    <link href="../css/project.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <nav class="site-nav-bar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html#top">Jay<span>.</span>Krisell</a>
+        <a class="nav-back" href="../index.html#projects">&larr; All Projects</a>
+      </div>
+    </nav>
+
+    <header class="proj-hero">
+      <div class="proj-hero-grid"></div>
+      <div class="proj-hero-inner">
+        <div class="proj-eyebrow">Jetson · SimpleFOC · FastAPI · ROS 2 · OpenSCAD</div>
+        <h1>Robotic Arm — Hardware, Digital Twin &amp; Simulator</h1>
+        <p class="proj-lede">One arm, built twice: a physical 4-DOF arm designed end to end — parametric CAD, per-joint motor firmware, and a Jetson control server with a live digital twin — and a ROS 2 simulator for designing arms and rehearsing pick-and-place before touching hardware.</p>
+        <div class="proj-hero-actions">
+          <a class="btn-h btn-primary-h" href="https://github.com/SpaceCadetJ/Robotic-Arm-Project" target="_blank" rel="noopener"><i class="fab fa-github" style="font-size:0.8rem"></i> View on GitHub</a>
+          <a class="btn-h btn-outline-h" href="../index.html#projects">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="proj-body">
+      <div class="slider" id="armSlider">
+        <div class="slider-track">
+          <div class="slider-slide contain bg-dark">
+            <img src="../images/projects/arm-viewer-pick-place.png" alt="3D viewer — the arm holding the red block over the platform, mid pick-and-place">
+          </div>
+          <div class="slider-slide contain bg-light">
+            <img src="../images/projects/arm-gui-controller.png" alt="Robotic arm simulator — controller tab">
+          </div>
+        </div>
+        <button class="slider-btn prev" aria-label="Previous image">&#8249;</button>
+        <button class="slider-btn next" aria-label="Next image">&#8250;</button>
+        <div class="slider-bar">
+          <div class="slider-caption" id="armCaption">THE ARM — CARRYING THE BLOCK TO THE TARGET TABLE</div>
+          <div class="slider-dots"></div>
+        </div>
+      </div>
+
+      <div class="proj-cols">
+        <div class="proj-main">
+          <h2>The physical arm</h2>
+          <p>A 4-DOF arm — base yaw, shoulder, elbow, wrist pitch — built from parametric OpenSCAD models exported to STL and STEP: base mount, shoulder bracket, arm links, wrist and end-effector, electronics enclosure, even cable clips. Each joint is a 2804 brushless motor driven by a SimpleFOC Mini (DRV8313) with an AS5600 magnetic encoder, run by its own Arduino Nano.</p>
+          <p>A Jetson Nano hosts the control server: FastAPI REST and WebSocket endpoints for joint and Cartesian moves, an emergency stop, nine named presets, waypoint playback, and runtime PID tuning — the same PID gains exist at three layers, from firmware defaults to sliders in the web UI. Forward kinematics are analytic; inverse kinematics run a bounded scipy optimization against the real link geometry (85 / 105 / 105 / 55&nbsp;mm).</p>
+          <p>The web interface is a true digital twin: a Three.js model rebuilt from the same geometry as the CAD, updated from the arm's live state twenty times a second. It offers joint-jog sliders, click-to-move IK (click a point, the arm solves and moves), and a browser gamepad mode.</p>
+
+          <h2>The ROS 2 simulator</h2>
+          <p>The simulator is two ROS 2 packages that talk over JSON-string topics. The GUI (Tkinter) is where an arm gets designed: a Builder tab for 1–12 DOF with per-link axis, length, offsets, joint limits, and colors; a Controller tab with joint jogging, a live tool-pose readout, target publishing, and joystick drive; a Scene tab for tables and boxes; a Paths tab to record and replay joint paths; and Save/Load for designs and environments.</p>
+          <p>The viewer (PyOpenGL) renders the arm in 3D and does the math — Denavit–Hartenberg forward kinematics and damped-least-squares inverse kinematics. For pick-and-place, you name a box in the scene and the viewer plans the sequence itself: approach above the box, descend to a grasp pose, attach and carry it, then set it down on the target table — the screenshots below show the grasp mid-task.</p>
+        </div>
+
+        <aside class="proj-side">
+          <h3>Tech Stack</h3>
+          <div class="chip-row">
+            <span class="chip">Python</span><span class="chip">C++ / Arduino</span><span class="chip">SimpleFOC</span>
+            <span class="chip">FastAPI</span><span class="chip">WebSocket</span><span class="chip">Three.js</span>
+            <span class="chip">ROS 2</span><span class="chip">PyOpenGL</span><span class="chip">OpenSCAD</span>
+            <span class="chip">Jetson Nano</span><span class="chip">AS5600</span>
+          </div>
+          <h3>Facts</h3>
+          <div class="side-fact"><strong>Arm</strong> — 4 DOF, 4× 2804 BLDC + SimpleFOC Mini</div>
+          <div class="side-fact"><strong>Control</strong> — Jetson Nano server, 25 Hz joint polling</div>
+          <div class="side-fact"><strong>Twin</strong> — Three.js, 20 Hz live state</div>
+          <div class="side-fact"><strong>Simulator</strong> — ROS 2 (Humble / Jazzy), 1–12 DOF</div>
+        </aside>
+      </div>
+
+      <div class="proj-gallery" style="margin-top:2.5rem;">
+        <figure class="proj-shot">
+          <img src="../images/projects/arm-gui-builder.png" alt="Simulator builder tab">
+          <figcaption>BUILDER — PER-LINK AXES, LENGTHS, LIMITS, AND COLORS</figcaption>
+        </figure>
+        <figure class="proj-shot">
+          <img src="../images/projects/arm-viewer.png" alt="Simulator viewer with the arm reaching to a box">
+          <figcaption>VIEWER — 3D ARM WITH WORKSPACE REACH DISPLAY</figcaption>
+        </figure>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-name">Jay Krisell</div>
+      <div class="f-sub">Electrical Engineer — Robotics &amp; Embedded Systems</div>
+      <div class="f-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var slider = document.getElementById('armSlider');
+        var track = slider.querySelector('.slider-track');
+        var slides = slider.querySelectorAll('.slider-slide');
+        var dotsWrap = slider.querySelector('.slider-dots');
+        var caption = document.getElementById('armCaption');
+        var captions = [
+          'THE ARM — CARRYING THE BLOCK TO THE TARGET TABLE',
+          'THE GUI — CONTROLLER TAB: JOINT JOG, TOOL READOUT, JOYSTICK'
+        ];
+        var idx = 0, startX = null;
+        slides.forEach(function (_, i) {
+          var d = document.createElement('button');
+          d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+          d.setAttribute('aria-label', 'Go to image ' + (i + 1));
+          d.addEventListener('click', function () { go(i); });
+          dotsWrap.appendChild(d);
+        });
+        var dots = dotsWrap.querySelectorAll('.slider-dot');
+        function go(i) {
+          idx = (i + slides.length) % slides.length;
+          track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+          dots.forEach(function (d, j) { d.classList.toggle('active', j === idx); });
+          caption.textContent = captions[idx];
+        }
+        slider.querySelector('.prev').addEventListener('click', function () { go(idx - 1); });
+        slider.querySelector('.next').addEventListener('click', function () { go(idx + 1); });
+        slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+        slider.addEventListener('touchend', function (e) {
+          if (startX === null) return;
+          var dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+          startX = null;
+        }, { passive: true });
+      })();
+    </script>
+
+  </body>
+</html>

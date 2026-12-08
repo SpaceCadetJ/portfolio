@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TITAN FOC — Motor Controller for Robotic Actuators · Jay Krisell</title>
+    <meta name="description" content="TITAN is a field-oriented-control motor controller for robotic actuators: STM32G474, DRV8353 gate driver, AS5047P encoder, CAN-FD, and a 20 kHz FOC firmware pipeline written in C.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../css/font-awesome/css/all.min.css?ver=1.2.2" rel="stylesheet">
+    <link href="../css/project.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <nav class="site-nav-bar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html#top">Jay<span>.</span>Krisell</a>
+        <a class="nav-back" href="../index.html#projects">&larr; All Projects</a>
+      </div>
+    </nav>
+
+    <header class="proj-hero">
+      <div class="proj-hero-grid"></div>
+      <div class="proj-hero-inner">
+        <div class="proj-eyebrow">STM32G474 · DRV8353 · AS5047P · CAN-FD · C Firmware</div>
+        <h1>TITAN FOC — Motor Controller for Robotic Actuators</h1>
+        <p class="proj-lede">A circular, 6-layer field-oriented-control board and its firmware, designed to sit inside a robotic actuator — paired with a T-Motor U5 through an 8:1 cycloidal gearbox. TITAN is the hardware heart of Kinetic Intelligence Labs, where I'm Lead Engineer.</p>
+        <div class="proj-hero-actions">
+          <a class="btn-h btn-primary-h" href="https://spacecadetj.github.io/kil-website/" target="_blank" rel="noopener"><i class="fas fa-globe" style="font-size:0.75rem"></i> KIL Website</a>
+          <a class="btn-h btn-outline-h" href="https://github.com/SpaceCadetJ/Kinetic-Intelligence-Lab" target="_blank" rel="noopener"><i class="fab fa-github" style="font-size:0.8rem"></i> Firmware on GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="proj-body">
+      <figure class="proj-shot">
+        <img src="../images/project-titan-foc.jpg" alt="TITAN FOC motor controller board">
+        <figcaption>TITAN FOC — CIRCULAR 6-LAYER ACTUATOR CONTROLLER</figcaption>
+      </figure>
+
+      <div class="proj-cols">
+        <div class="proj-main">
+          <h2>Overview</h2>
+          <p>Legged robots live or die on their actuators. TITAN is the controller I designed at Kinetic Intelligence Labs to drive them: a round 6-layer PCB that mounts at the motor, reads its own position from a magnetic encoder at board center, and closes the current loop at 20&nbsp;kHz — the rate serious torque control demands.</p>
+
+          <h2>The board</h2>
+          <ul>
+            <li><strong>STM32G474RET6</strong> — 170&nbsp;MHz Cortex-M4F with the motor-control peripherals (and CORDIC) this design leans on.</li>
+            <li><strong>DRV8353 gate driver</strong>, SPI-configured, driving six TPW1R306PL MOSFETs (100&nbsp;V, 4.2&nbsp;mΩ) with three 0.5&nbsp;mΩ current shunts.</li>
+            <li><strong>AS5047P</strong> 14-bit magnetic encoder on SPI at board center for rotor position.</li>
+            <li><strong>CAN-FD</strong> (TCAN1051HGV) for the actuator bus, and a BMI088 IMU on the same board.</li>
+            <li><strong>Power</strong> — 6S–12S LiPo input, sized for a T-Motor U5 Kv60 behind an 8:1 cycloidal gearbox.</li>
+          </ul>
+
+          <h2>The firmware</h2>
+          <p>The firmware is C with direct register / LL-driver access — no HAL — built with CMake and arm-none-eabi GCC, flashed over OpenOCD. The FOC pipeline runs in the 20&nbsp;kHz timer interrupt: ADC sampling, Clarke transform, CORDIC-accelerated Park transform, PI current control, and SVPWM out. Drivers are written for the gate driver, the encoder, CAN-FD, and the IMU, and the same codebase carries the central balance, gait, and state-estimation code for the TITAN biped. The higher-level torque / velocity / position control modes are the active development layer on top of that pipeline.</p>
+        </div>
+
+        <aside class="proj-side">
+          <h3>Tech Stack</h3>
+          <div class="chip-row">
+            <span class="chip">C</span><span class="chip">STM32G474</span><span class="chip">FOC</span>
+            <span class="chip">SVPWM</span><span class="chip">CAN-FD</span><span class="chip">SPI</span>
+            <span class="chip">CMake</span><span class="chip">OpenOCD</span><span class="chip">KiCad</span>
+          </div>
+          <h3>Facts</h3>
+          <div class="side-fact"><strong>Role</strong> — Lead Engineer, Kinetic Intelligence Labs</div>
+          <div class="side-fact"><strong>Control loop</strong> — 20 kHz FOC (Clarke / Park / SVPWM)</div>
+          <div class="side-fact"><strong>Motor pairing</strong> — T-Motor U5 Kv60, 8:1 cycloidal</div>
+          <div class="side-fact"><strong>Input</strong> — 6S–12S LiPo</div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-name">Jay Krisell</div>
+      <div class="f-sub">Electrical Engineer — Robotics &amp; Embedded Systems</div>
+      <div class="f-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </footer>
+
+  </body>
+</html>

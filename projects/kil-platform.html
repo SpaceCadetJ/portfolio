@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KIL Robotics Platform — Web Control Console · Jay Krisell</title>
+    <meta name="description" content="A browser control console for a TurtleBot3: network discovery, a WebSocket ROS bridge, fused depth and LiDAR mapping, a live digital twin, teleop, and click-to-navigate autonomy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="../css/font-awesome/css/all.min.css?ver=1.2.2" rel="stylesheet">
+    <link href="../css/project.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <nav class="site-nav-bar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html#top">Jay<span>.</span>Krisell</a>
+        <a class="nav-back" href="../index.html#projects">&larr; All Projects</a>
+      </div>
+    </nav>
+
+    <header class="proj-hero">
+      <div class="proj-hero-grid"></div>
+      <div class="proj-hero-inner">
+        <div class="proj-eyebrow">FastAPI · ROS 2 · WebSocket · MuJoCo · OpenCV</div>
+        <h1>KIL Robotics Platform — Web Control Console</h1>
+        <p class="proj-lede">One browser console that finds the robot on the network, connects to it, and drives it: a TurtleBot3 on a Jetson, with depth camera and LiDAR fused into live maps, a digital twin mirroring every move, and click-to-navigate autonomy.</p>
+        <div class="proj-hero-actions">
+          <a class="btn-h btn-primary-h" href="https://github.com/SpaceCadetJ/Kinetic-Intelligence-Platform" target="_blank" rel="noopener"><i class="fab fa-github" style="font-size:0.8rem"></i> View on GitHub</a>
+          <a class="btn-h btn-outline-h" href="../index.html#projects">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="proj-body">
+      <div class="proj-cols">
+        <div class="proj-main">
+          <h2>Overview</h2>
+          <p>The KIL Robotics Platform is the software half of Kinetic Intelligence Labs: a FastAPI server and browser studio that run on the laptop, talking over WebSocket to a Jetson riding on a TurtleBot3 (OpenCR motor controller, LDS LiDAR, Intel RealSense depth camera). The Jetson runs ROS 2 and the sensors; everything heavier — mapping, navigation, training — runs on the laptop.</p>
+
+          <h2>Connecting is the first feature</h2>
+          <p>Field robots fail at the boring step: finding the robot. The platform sweeps the local /24 network probing the rosbridge, sensor-stream, and SSH ports, identifies the Jetson, and saves the connection profile. On the robot, a phased boot script brings the sensors up in order — RealSense check, depth-to-cloud, the binary sensor stream, a camera watchdog — and connects back through the ROS bridge.</p>
+
+          <h2>What it does</h2>
+          <ul>
+            <li><strong>Live digital twin</strong> — a MuJoCo mirror of the robot synced from real telemetry, with sim-vs-real divergence measured; the studio's shadow mode shows Real Robot | Live Map | Digital Twin side by side.</li>
+            <li><strong>Mapping</strong> — drive the robot and slam_toolbox builds the occupancy map; depth-camera keyframes register into a global point cloud, and an RTAB-Map fused grid is used when available. Maps save and reload, with particle-filter relocalization when a saved map loads.</li>
+            <li><strong>Teleop</strong> — WASD keyboard driving (and gamepad), with a lidar safety cone in the drive loop: the robot slows as walls approach, stops for close obstacles, and backs out of emergencies on its own.</li>
+            <li><strong>Click-to-navigate</strong> — click a point on the built map and the platform plans a path from odometry and drives the waypoints there.</li>
+            <li><strong>Map-building studio</strong> — a unified workspace to build environments five ways (blank, from a saved map, from an image, from the real robot, from a URDF), record and replay runs, and export scenes to occupancy grids.</li>
+            <li><strong>Robot models &amp; training</strong> — a pure-Python URDF parser and robot builder (TurtleBot, quadruped, Unitree H1, TITAN configurations), with per-model training environments and PPO policy deployment back to the real robot.</li>
+          </ul>
+
+          <h2>Where the nav stack stands</h2>
+          <p>The navigation engine implements the full set — an extended Kalman filter for localization, a D* Lite replanner, and frontier-based exploration — and they run today in the platform's simulator. On the physical robot, the live pipeline currently navigates on odometry with A* planning while the estimator wiring is finished; I'd rather publish that status than a shinier version of it. The same honesty is in the repo's own vision doc.</p>
+        </div>
+
+        <aside class="proj-side">
+          <h3>Tech Stack</h3>
+          <div class="chip-row">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">ROS 2 Humble</span>
+            <span class="chip">rosbridge</span><span class="chip">slam_toolbox</span><span class="chip">RTAB-Map</span>
+            <span class="chip">MuJoCo</span><span class="chip">PyTorch</span><span class="chip">OpenCV</span>
+            <span class="chip">Jetson</span><span class="chip">RealSense D435i</span>
+          </div>
+          <h3>Facts</h3>
+          <div class="side-fact"><strong>Robot</strong> — TurtleBot3 (Jetson + OpenCR)</div>
+          <div class="side-fact"><strong>Sensors</strong> — LDS LiDAR + RealSense depth</div>
+          <div class="side-fact"><strong>Discovery</strong> — /24 network scan, saved profiles</div>
+          <div class="side-fact"><strong>Maps</strong> — Persistent, with relocalization</div>
+          <div class="side-fact"><strong>Role</strong> — Lead Engineer, Kinetic Intelligence Labs</div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-name">Jay Krisell</div>
+      <div class="f-sub">Electrical Engineer — Robotics &amp; Embedded Systems</div>
+      <div class="f-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </footer>
+
+  </body>
+</html>
