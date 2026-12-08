@@ -53,6 +53,11 @@
             <li><strong>Robot models &amp; training</strong> — a pure-Python URDF parser and robot builder (TurtleBot, quadruped, Unitree H1, TITAN configurations), with per-model training environments and PPO policy deployment back to the real robot.</li>
           </ul>
 
+          <figure class="proj-shot narrow">
+            <img src="../images/projects/kil-lab-map.png" alt="Occupancy grid map from a lab test scan">
+            <figcaption>A REAL MAP FROM THE LAB — SLAM_TOOLBOX OCCUPANCY GRID, 15.4 × 9.5 M AT 5 CM RESOLUTION</figcaption>
+          </figure>
+
           <h2>Where the nav stack stands</h2>
           <p>The navigation engine implements the full set — an extended Kalman filter for localization, a D* Lite replanner, and frontier-based exploration — and they run today in the platform's simulator. On the physical robot, the live pipeline currently navigates on odometry with A* planning while the estimator wiring is finished; I'd rather publish that status than a shinier version of it. The same honesty is in the repo's own vision doc.</p>
         </div>

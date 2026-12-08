@@ -169,6 +169,8 @@ body {
   padding: 0.6rem 1rem;
   letter-spacing: 0.5px;
 }
+.proj-shot.narrow { max-width: 560px; margin-left: auto; margin-right: auto; }
+.proj-shot.narrow img { image-rendering: pixelated; }
 .proj-gallery {
   display: grid;
   grid-template-columns: 1fr 1fr;

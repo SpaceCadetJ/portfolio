@@ -35,10 +35,22 @@
     </header>
 
     <main class="proj-body">
-      <figure class="proj-shot">
-        <img src="../images/project-titan-foc.jpg" alt="TITAN FOC motor controller board">
-        <figcaption>TITAN FOC — CIRCULAR 6-LAYER ACTUATOR CONTROLLER</figcaption>
-      </figure>
+      <div class="slider" id="titanSlider">
+        <div class="slider-track">
+          <div class="slider-slide">
+            <img src="../images/project-titan-foc.jpg" alt="TITAN FOC motor controller board, top side">
+          </div>
+          <div class="slider-slide contain">
+            <img src="../images/projects/titan-foc-underside.png" alt="TITAN FOC board render, underside">
+          </div>
+        </div>
+        <button class="slider-btn prev" aria-label="Previous image">&#8249;</button>
+        <button class="slider-btn next" aria-label="Next image">&#8250;</button>
+        <div class="slider-bar">
+          <div class="slider-caption" id="titanCaption">TITAN FOC — TOP SIDE</div>
+          <div class="slider-dots"></div>
+        </div>
+      </div>
 
       <div class="proj-cols">
         <div class="proj-main">
@@ -83,6 +95,44 @@
         <a href="../index.html#contact">Contact</a>
       </div>
     </footer>
+
+    <script>
+      (function () {
+        var slider = document.getElementById('titanSlider');
+        var track = slider.querySelector('.slider-track');
+        var slides = slider.querySelectorAll('.slider-slide');
+        var dotsWrap = slider.querySelector('.slider-dots');
+        var caption = document.getElementById('titanCaption');
+        var captions = [
+          'TITAN FOC — TOP SIDE',
+          'TITAN FOC — UNDERSIDE (BOARD RENDER)'
+        ];
+        var idx = 0, startX = null;
+        slides.forEach(function (_, i) {
+          var d = document.createElement('button');
+          d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+          d.setAttribute('aria-label', 'Go to image ' + (i + 1));
+          d.addEventListener('click', function () { go(i); });
+          dotsWrap.appendChild(d);
+        });
+        var dots = dotsWrap.querySelectorAll('.slider-dot');
+        function go(i) {
+          idx = (i + slides.length) % slides.length;
+          track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+          dots.forEach(function (d, j) { d.classList.toggle('active', j === idx); });
+          caption.textContent = captions[idx];
+        }
+        slider.querySelector('.prev').addEventListener('click', function () { go(idx - 1); });
+        slider.querySelector('.next').addEventListener('click', function () { go(idx + 1); });
+        slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+        slider.addEventListener('touchend', function (e) {
+          if (startX === null) return;
+          var dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+          startX = null;
+        }, { passive: true });
+      })();
+    </script>
 
   </body>
 </html>
